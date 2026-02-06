@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sinh viên</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 60%;
+        }
+        th, td {
+            border: 1px solid #999;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #eee;
+        }
+    </style>
+</head>
+<body>
+<h1>Danh sách sinh viên</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Email</th>
+        <th>Họ</th>
+        <th>Tên</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!-- Lặp qua danh sách students được truyền từ controller -->
+    <tr th:each="student : ${students}">
+        <td th:text="${student.id}"></td>
+        <td th:text="${student.email}"></td>
+        <td th:text="${student.lastName}"></td>
+        <td th:text="${student.firstName}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<p>
+    <a th:href="@{/students/new}">Thêm sinh viên mới</a>
+</p>
+</body>
+</html>

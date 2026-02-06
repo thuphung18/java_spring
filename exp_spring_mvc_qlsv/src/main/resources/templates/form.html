@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Sinh viên</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h2 th:text="${student.id == 0} ? 'Thêm sinh viên' : 'Sửa sinh viên'" class="mb-4"></h2>
+
+    <!-- Form POST -->
+    <form th:action="@{/students}" th:object="${student}" method="post" class="needs-validation" novalidate>
+        <!-- hidden field giữ id khi sửa -->
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="mb-3">
+            <label class="form-label">Họ</label>
+            <input type="text" th:field="*{lastname}" class="form-control" required>
+            <div class="invalid-feedback">Vui lòng nhập họ.</div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tên</label>
+            <input type="text" th:field="*{firstname}" class="form-control" required>
+            <div class="invalid-feedback">Vui lòng nhập tên.</div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" th:field="*{email}" class="form-control" required>
+            <div class="invalid-feedback">Vui lòng nhập email hợp lệ.</div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Lưu</button>
+        <a th:href="@{/students/index}" class="btn btn-secondary">Hủy</a>
+    </form>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Script kiểm tra form -->
+<script>
+    (function () {
+        'use strict'
+        const forms = document.querySelectorAll('.needs-validation')
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
+    })()
+</script>
+</body>
+</html>
